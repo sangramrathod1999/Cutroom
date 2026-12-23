@@ -1,0 +1,15 @@
+.venv/
+runtime/
+output/
+projects/
+*.zip
+*.mp4
+*.mkv
+*.mov
+*.webm
+*.log
+.env
+__pycache__/
+cutroom/work/
+cutroom/engine/model/
+cutroom/engine/assets/.gpu.json
