@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cutroom · Local short editor</title>
+<link rel="icon" href="/logo.svg"><link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script></head>
+<body>
+<header><button id="brand" aria-label="Cutroom home"><img src="/logo.svg" alt="">Cutroom</button>
+<nav><button id="homeTab" class="active"><i data-i="home"></i>Home</button><button id="editorTab"><i data-i="film"></i>Editor</button></nav>
+<div class="grow"></div><span id="local"><b></b>On this PC</span>
+<div id="actions" hidden><span id="saved"></span><button id="save" class="soft">Save</button><button id="export" class="primary"><i data-i="download"></i>Export</button></div></header>
+<main id="home">
+<section id="hero">
+<h1>Turn a video into <em>shorts.</em></h1>
+<p>Find highlights, fine-tune the edit and export in full HD.</p>
+<form id="importBox">
+<label id="drop" tabindex="0" role="button" aria-label="Upload a video">
+<input hidden type="file" id="file" accept="video/*,.mov,.webm,.ts,.flv,.mkv,.avi">
+<svg id="stack" viewBox="0 0 210 110" aria-hidden="true">
+<defs><linearGradient id="violet" x2=".84" y2="1"><stop stop-color="#ac9aff"/><stop offset="1" stop-color="#5835e7"/></linearGradient></defs>
+<g transform="rotate(-16 70 63)"><rect x="38" y="24" width="74" height="70" rx="10" fill="#ffbc82" stroke="white" stroke-width="4"/><circle cx="55" cy="43" r="6" fill="#fff7db"/><path d="m40 72 17-17 24 24-3 13H48q-8 0-8-8" fill="#f07c66"/></g>
+<g transform="rotate(15 145 60)"><rect x="97" y="24" width="74" height="70" rx="10" fill="#292442" stroke="white" stroke-width="4"/><path d="M150 40v38m6-31v24m6-18v11" stroke="#a7efc9" stroke-width="3" stroke-linecap="round"/></g>
+<rect x="62" y="9" width="86" height="86" rx="14" stroke="#fff" stroke-width="4" fill="url(#violet)"/>
+<path d="M96 37q0-3 3-1l23 14q3 2 0 4L99 68q-3 2-3-1Z" fill="white"/>
+<path d="M24 13v14m-7-7h14M188 67v10m-5-5h10" stroke="#9b85f9" stroke-width="3" stroke-linecap="round"/></svg>
+<strong id="fileTitle">Drop a video here or <span>browse files</span></strong>
+<small id="fileInfo">MP4, MOV, MKV, WebM and more</small>
+</label>
+<div class="or">or paste a link</div>
+<div class="inputrow"><label class="url"><i data-i="link"></i><input id="link" type="url" placeholder="YouTube, Twitch, Kick or Vimeo link" aria-label="Video link"><button type="button" id="clear" aria-label="Clear source" hidden>×</button></label><button class="primary" id="start">Find shorts<i data-i="arrow"></i></button></div>
+<details><summary><i data-i="sliders"></i>Project details <small>Optional</small></summary>
+<div class="duo"><label>Project name<input id="name" placeholder="Use video title" maxlength="125"></label><label>Creator<input id="creator" maxlength="50" placeholder="Name for titles and tags"></label></div></details>
+<div id="issue" role="alert" hidden></div></form>
+<div class="privacy"><i data-i="shield"></i>Processed locally. Working video files are removed after export.</div>
+</section>
+<section class="recent"><div class="row"><h2>Recent projects</h2><button class="plain" id="showAll" hidden>Show all</button></div><div id="projects"></div></section>
+</main>
+<main id="editor" hidden>
+<aside id="library"><div class="projectHead"><small>PROJECT</small><h2 id="projectName"></h2></div><div class="row"><strong>Shorts</strong><span class="badge" id="count"></span></div><div id="clips"></div><button id="review" class="soft"><i data-i="grid"></i>Review moments</button></aside>
+<section id="desk">
+<div id="stage"><span id="format">9:16 &nbsp; · &nbsp; 60 fps</span><button id="full" title="Full screen"><i data-i="expand"></i></button>
+<canvas id="preview" width="540" height="960" aria-label="Live edit preview"></canvas><video id="video" playsinline preload="auto"></video></div>
+<div id="transport"><span id="time"></span><div class="row"><button id="back" title="Back one second"><i data-i="back"></i></button><button id="play" title="Play or pause"></button><button id="forward" title="Forward one second"><i data-i="forward"></i></button></div><button id="sound" title="Mute preview"><i data-i="sound"></i></button></div>
+<div id="timeline"><div id="ruler"></div><div id="track"></div><div class="row"><button id="split" class="soft"><i data-i="cut"></i>Cut</button><button id="delete" title="Remove selected shot"><i data-i="trash"></i></button><button id="undo" title="Undo edit"><i data-i="undo"></i></button><span id="shotLabel"></span><button id="sheet" class="plain">Frame sheet<i data-i="open"></i></button></div></div>
+</section>
+<aside id="inspector"><nav id="tools"><button data-tab="shot">Video</button><button data-tab="captions">Captions</button><button data-tab="post">Post</button><button data-tab="cues">Cues</button></nav><section id="panel"></section></aside>
+</main>
+<dialog id="dialog"></dialog><div id="toast" role="status" hidden></div>
+</body></html>
