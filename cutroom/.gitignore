@@ -1,0 +1,7 @@
+work/
+engine/model/
+engine/assets/.gpu.json
+__pycache__/
+*.pyc
+*.log
+.env
